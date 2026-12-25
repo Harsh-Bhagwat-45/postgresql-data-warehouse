@@ -1,0 +1,29 @@
+# Temporary files
+folder_structure.txt
+*.tmp
+*.bak
+*.log
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+
+# Database backups
+*.dump
+*.backup
+
+# Source datasets (redistribution permission pending)
+datasets/**/*.csv
