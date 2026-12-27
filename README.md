@@ -27,6 +27,10 @@ The project follows Medallion Architecture with three layers: Bronze, Silver, an
 | Silver | Clean, transform, and validate data       |
 | Gold   | Provide business-ready data for analytics |
 
+### High-Level Architecture
+
+![High-Level Data Architecture](docs/diagrams/01_data_architecture.png)
+
 ### Data Flow
 
 ![Data Flow](docs/diagrams/07_data_flow.png)
@@ -38,7 +42,7 @@ The project follows Medallion Architecture with three layers: Bronze, Silver, an
 | PostgreSQL   | Data warehouse                                   |
 | SQL          | Data exploration, transformation, and validation |
 | PL/pgSQL     | ETL stored procedures                            |
-| Draw.io     | Data flow and star schema diagrams               |
+| Draw.io      | Architecture, data flow, and star schema diagrams |
 | Git & GitHub | Version control                                  |
 | Markdown     | Technical documentation                          |
 
@@ -52,7 +56,11 @@ The project follows Medallion Architecture with three layers: Bronze, Silver, an
 
 - Loaded CSV files using PostgreSQL `COPY`.
 
-- Built a reusable full-load procedure.
+- Built a reusable full-load procedure (TRUNCATE + COPY) with a dataset directory parameter.
+
+- Used dynamic SQL to avoid machine-specific file paths in the procedure.
+
+- Logged row counts and load durations for individual tables and the full batch.
 
 - Preserved raw data without business transformations.
 
@@ -97,6 +105,8 @@ The project follows Medallion Architecture with three layers: Bronze, Silver, an
 | Incorrect sales amounts and unit prices | Applied business rules to correct recoverable values                 |
 | Inconsistent country names              | Standardized country codes and names                                 |
 | Missing dimension relationships         | Checked customer and product relationships                           |
+| Machine-specific CSV paths              | Passed the dataset directory as a procedure parameter               |
+| Server-side file access                 | Configured read permissions for the PostgreSQL service account       |
 
 All major cleaning rules and data quality decisions are documented in the repository.
 
@@ -138,6 +148,14 @@ The Gold layer uses a star schema. It connects sales transactions with customer 
 
 ### Project Documentation
 
+- [High-Level Data Architecture](docs/diagrams/01_data_architecture.png)
+
+- [Data Flow — Table-Level Lineage](docs/diagrams/07_data_flow.png)
+
+- [Source-to-Target Mapping — Column-Level Lineage](docs/02_source_to_target_mapping.xlsx)
+
+- [Dataset Source and License Review](docs/03_dataset_source_and_license.md)
+
 - [Data Exploration](development/silver/01_exploration/)
 
 - [Cleaning and Transformation Rules](development/silver/02_cleaning_transformation_rules/)
@@ -157,6 +175,7 @@ The Gold layer uses a star schema. It connects sales transactions with customer 
 ```text
 postgresql-data-warehouse/
 ├── datasets/
+│   ├── LICENSE.txt
 │   ├── source_operations/
 │   └── source_sales/
 │
@@ -170,7 +189,9 @@ postgresql-data-warehouse/
 │
 ├── docs/
 │   ├── diagrams/
-│   └── gold/
+│   ├── gold/
+│   ├── 02_source_to_target_mapping.xlsx
+│   └── 03_dataset_source_and_license.md
 │
 ├── scripts/
 │   ├── bronze/
@@ -188,11 +209,11 @@ postgresql-data-warehouse/
 
 ### Prerequisites
 
-- PostgreSQL 16 or later
+- PostgreSQL 16 or later (tested on PostgreSQL 18)
 
 - pgAdmin or psql
 
-- Source CSV datasets
+- Source CSV datasets in the expected folder structure (see the [Dataset Source and License Review](docs/03_dataset_source_and_license.md))
 
 - Database and server-side file access permissions
 
@@ -210,27 +231,35 @@ postgresql-data-warehouse/
 
 ### Important Instructions
 
-1. Connect to the newly created database after Step 1.
+1. Initialize the database using `01_init_database.sql`, then connect to the newly created database.
 
-2. Update the CSV file paths in the Bronze loading scripts.
+2. Create the Bronze tables using `02_ddl_bronze.sql`. Place the six CSV files under `datasets/source_sales/` and `datasets/source_operations/` as described in the [dataset review](docs/03_dataset_source_and_license.md). Make sure the PostgreSQL server can read the files and the database role has permission to use server-side `COPY`. On Windows, grant read access to the relevant PostgreSQL service account for the dataset folder.
 
-3. Make sure PostgreSQL has permission to read the CSV files.
+3. Run `04_load_bronze.sql` to create the Bronze load procedure. Call it with the absolute dataset directory on the database server, without a trailing slash. Replace the example path with your actual path.
 
-4. Create the Bronze procedure and call it if the script does not already call it.
+   ```sql
+   CALL bronze.load_bronze('C:/path/to/project/datasets');
+   ```
 
-```sql
-CALL bronze.load_bronze();
-```
+   The procedure constructs all six CSV paths and logs the rows loaded and load duration. The expected total for the source dataset is 116,294 rows.
 
-5. Create and execute the Silver load procedure.
+4. Create the Silver tables using `01_ddl_silver.sql`.
 
-```sql
-CALL silver.load_silver();
-```
+5. Run `02_load_silver.sql` to create the Silver load procedure. Execute the procedure.
 
-6. Create the Gold views and run the validation queries.
+   ```sql
+   CALL silver.load_silver();
+   ```
 
-The [standalone bulk load script](scripts/bronze/03_bulk_load_bronze.sql) is also available as an alternative to the Bronze load procedure.
+6. Create the Gold dimension and fact views using `01_create_gold_views.sql`.
+
+7. Run the Gold data quality validation queries using `04_gold_quality_validation.sql`.
+
+### Optional — Manual Bronze Loading
+
+The [manual bulk load script](scripts/bronze/03_bulk_load_bronze.sql) is available for first-time loading and verification. Replace its CSV paths and run it only on empty Bronze tables.
+
+For regular full refreshes, use the parameterized Bronze load procedure instead. Do not run both loading methods for the same load.
 
 ## 9. Limitations and Future Improvements
 
@@ -270,7 +299,8 @@ B.E. Information Technology | Data Engineering & Analytics
 
 ## Acknowledgments
 
-- [Data with Baraa](https://www.datawithbaraa.com/) — Source datasets.
+- [Data with Baraa — Original project repository](https://github.com/DataWithBaraa/sql-data-warehouse-project) — Source datasets and project reference.
+- [Original MIT License](datasets/LICENSE.txt) — Repository-level license; dataset-specific redistribution rights and privacy status have not been independently verified. See the [Dataset Source and License Review](docs/03_dataset_source_and_license.md).
 
 - ChatGPT (OpenAI) — Technical guidance and documentation assistance.
 

@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="high-level-architecture" name="High-Level Architecture">
+    <mxGraphModel dx="1680" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="920" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="High-Level Data Architecture" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=32;fontColor=#20324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="35" y="25" width="1600" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="PostgreSQL Sales Data Warehouse  |  Medallion architecture" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="35" y="77" width="1600" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="warehouse" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#EFF3F7;strokeColor=#CBD7E1;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="132" width="1050" height="705" as="geometry" />
+        </mxCell>
+        <mxCell id="warehouse-name" value="PostgreSQL · Data Warehouse" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=22;fontColor=#31546A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="151" width="1010" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="35" y="205" width="230" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcehead" value="Sources" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#E8EEF5;strokeColor=#31546A;fontFamily=Arial;fontSize=19;fontColor=#31546A;fontStyle=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="45" y="215" width="210" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcerole" value="CSV files" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#31546A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="47" y="272" width="206" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcesummary" value="CRM + ERP" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#20324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="47" y="309" width="206" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcesub" value="6 source files" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="47" y="338" width="206" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcedivider" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#DCE3EB;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="377" width="200" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="310" y="205" width="300" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="bronzehead" value="Bronze Layer" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#F9E6D5;strokeColor=#9A5E33;fontFamily=Arial;fontSize=19;fontColor=#9A5E33;fontStyle=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="320" y="215" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="bronzerole" value="Raw data" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#9A5E33;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="322" y="272" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="bronzesummary" value="6 raw tables" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#20324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="322" y="309" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="bronzesub" value="bronze.load_bronze()" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="322" y="338" width="276" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bronzedivider" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#DCE3EB;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="325" y="377" width="270" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="silver" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="655" y="205" width="320" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="silverhead" value="Silver Layer" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#E7EDF3;strokeColor=#536779;fontFamily=Arial;fontSize=19;fontColor=#536779;fontStyle=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="665" y="215" width="300" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="silverrole" value="Clean and validated data" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#536779;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="667" y="272" width="296" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="silversummary" value="6 cleaned tables" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#20324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="667" y="309" width="296" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="silversub" value="silver.load_silver()" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="667" y="338" width="296" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="silverdivider" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#DCE3EB;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="670" y="377" width="290" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="gold" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="205" width="300" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="goldhead" value="Gold Layer" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#FCEDC2;strokeColor=#935E0B;fontFamily=Arial;fontSize=19;fontColor=#935E0B;fontStyle=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="215" width="280" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="goldrole" value="Business-ready data" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#935E0B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="272" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="goldsummary" value="2 dimensions + 1 fact" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#20324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="309" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="goldsub" value="PostgreSQL views" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="338" width="276" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="golddivider" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#DCE3EB;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="377" width="270" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="consume" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="205" width="260" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="consumehead" value="Consumption" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#E3F3EC;strokeColor=#226C59;fontFamily=Arial;fontSize=19;fontColor=#226C59;fontStyle=1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="215" width="240" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="consumerole" value="Planned use" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#226C59;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1397" y="272" width="236" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="consumesummary" value="Analytics &amp; BI" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#20324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1397" y="309" width="236" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="consumesub" value="Two downstream projects" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1397" y="338" width="236" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="consumedivider" value="" style="rounded=1;arcSize=10;html=0;whiteSpace=wrap;fillColor=#DCE3EB;strokeColor=#DCE3EB;fontFamily=Arial;fontSize=15;fontColor=#20324A;fontStyle=0;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="377" width="230" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcesystemtitle" value="Source folders" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="395" width="200" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcesystem0" value="CRM: source_sales" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="421" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcesystem1" value="ERP: source_operations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="444" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sourceformattitle" value="Format" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="482" width="200" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sourceformat0" value="CSV with headers" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="508" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sourceformat1" value="File-based input" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="531" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sourceextracttitle" value="Extraction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="570" width="200" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sourceextract0" value="Full dataset" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="596" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sourceextract1" value="Batch ingestion" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="51" y="619" width="200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bloadtitle" value="Loading" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="395" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="bload0" value="Batch · full refresh" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="421" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bload1" value="TRUNCATE + COPY" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="444" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bload2" value="Stored procedure" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="467" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="btranstitle" value="Transformations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="503" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="btrans0" value="No cleaning or business logic" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="529" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="btrans1" value="Keep source structure" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="552" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bmodeltitle" value="Data model" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="590" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="bmodel0" value="Source-aligned tables" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="326" y="616" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sloadtitle" value="Loading" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="395" width="288" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sload0" value="Batch · full refresh" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="421" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sload1" value="TRUNCATE + INSERT" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="444" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sload2" value="Stored procedure" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="467" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="stranstitle" value="Transformations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="503" width="288" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="strans0" value="Clean and standardize data" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="529" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="strans1" value="Handle duplicates and NULLs" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="552" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="strans2" value="Correct values and derive fields" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="575" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="smodeltitle" value="Data quality" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="612" width="288" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="smodel0" value="Validate keys and relationships" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="638" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="smodel1" value="Integration-ready tables" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="661" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sdatamodeltitle" value="Data model" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="699" width="288" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sdatamodel0" value="Cleaned, source-aligned tables" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="671" y="725" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gloadtitle" value="Loading" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="395" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="gload0" value="No separate physical load" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="421" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gload1" value="Views integrate Silver data" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="444" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gload2" value="and map dimension keys" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="467" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gtranstitle" value="Transformations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="503" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="gtrans0" value="CRM and ERP integration" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="529" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gtrans1" value="Latest product version" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="552" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gtrans2" value="CRM gender priority" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="575" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gmodeltitle" value="Data model" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="612" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="gmodel0" value="Star Schema" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="638" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gmodel1" value="Transaction-level sales fact" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="661" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gqualitytitle" value="Data quality" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="699" width="268" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="gquality0" value="Dimension key validation" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="725" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gquality1" value="Relationship validation" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="748" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="gquality2" value="Sales reconciliation" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="771" width="268" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2title" value="Project 02 · SQL" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="395" width="228" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p20" value="Exploratory data analysis" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="421" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p21" value="Business insights" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="444" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3title" value="Project 03 · Power BI" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="498" width="228" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p30" value="KPIs and visualizations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="524" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p31" value="Interactive dashboard" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="547" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="pstatustitle" value="Status" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#536579;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="600" width="228" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="pstatus0" value="Planned downstream use" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#20324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1401" y="626" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="source" target="bronze" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64778A;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.243;entryX=0;entryY=0.243;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="bronze" target="silver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64778A;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.243;entryX=0;entryY=0.243;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="silver" target="gold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64778A;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.243;entryX=0;entryY=0.243;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="gold" target="consume" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#64778A;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.243;entryX=0;entryY=0.243;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="Scope: Data warehouse implemented and validated. SQL analytics and Power BI reporting are separate projects." style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#536579;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="35" y="862" width="1610" height="27" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

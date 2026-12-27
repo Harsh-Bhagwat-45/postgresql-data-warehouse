@@ -1,10 +1,11 @@
--- Before execution: replace C:/path/to/project/datasets with your actual dataset directory.
--- PostgreSQL server must have read access to these CSV files.
+-- Purpose: First-time manual bulk loading into Bronze tables.
+-- Load Type: COPY (append). Run only on empty Bronze tables.
+-- Replace C:/path/to/project/datasets with your actual dataset directory.
+-- PostgreSQL must have permission to read the CSV files.
+-- For repeated full refreshes, use 04_load_bronze.sql instead.
 
--- Build Bronze Layer  
--- load data in Bronze Table 
--- WE not use normal insert , instead we use Bulk Insert 
--- 1)
+-- 01. CRM Customer Master
+
 COPY bronze.crm_customer_master
 FROM 'C:/path/to/project/datasets/source_sales/customer_master.csv'
 WITH (
@@ -19,7 +20,9 @@ LIMIT 10;
 
 SELECT COUNT(*)
 FROM bronze.crm_customer_master;
--- 2)
+
+-- 02. CRM Product Master
+
 COPY bronze.crm_product_master
 FROM 'C:/path/to/project/datasets/source_sales/product_master.csv'
 WITH (
@@ -29,11 +32,13 @@ WITH (
 );
 
 SELECT *
-FROM  bronze.crm_product_master ;
+FROM bronze.crm_product_master;
 
 SELECT COUNT(*)
-FROM bronze.crm_product_master ; 
--- 3)
+FROM bronze.crm_product_master;
+
+-- 03. CRM Sales Transactions
+
 COPY bronze.crm_sales_transactions
 FROM 'C:/path/to/project/datasets/source_sales/sales_transactions.csv'
 WITH (
@@ -42,12 +47,14 @@ WITH (
     DELIMITER ','
 );
 
-SELECT * 
-FROM bronze.crm_sales_transactions  ;
+SELECT *
+FROM bronze.crm_sales_transactions;
 
 SELECT COUNT(*)
-FROM bronze.crm_sales_transactions; 
--- 4)
+FROM bronze.crm_sales_transactions;
+
+-- 04. Customer Demographics
+
 COPY bronze.customer_demographics
 FROM 'C:/path/to/project/datasets/source_operations/customer_demographics.csv'
 WITH (
@@ -56,12 +63,14 @@ WITH (
     DELIMITER ','
 );
 
-SELECT * 
+SELECT *
 FROM bronze.customer_demographics;
 
 SELECT COUNT(*)
-FROM bronze.customer_demographics; 
--- 5)
+FROM bronze.customer_demographics;
+
+-- 05. Customer Location
+
 COPY bronze.customer_location
 FROM 'C:/path/to/project/datasets/source_operations/customer_location.csv'
 WITH (
@@ -70,12 +79,14 @@ WITH (
     DELIMITER ','
 );
 
-SELECT * 
+SELECT *
 FROM bronze.customer_location;
 
 SELECT COUNT(*)
-FROM bronze.customer_location; 
--- 6)
+FROM bronze.customer_location;
+
+-- 06. Product Category
+
 COPY bronze.product_category
 FROM 'C:/path/to/project/datasets/source_operations/product_category.csv'
 WITH (
@@ -84,12 +95,10 @@ WITH (
     DELIMITER ','
 );
 
-SELECT * 
+SELECT *
 FROM bronze.product_category;
 
 SELECT COUNT(*)
-FROM bronze.product_category; 
+FROM bronze.product_category;
 
--- Work Done
--- Loaded 6 CSV files into Bronze tables using COPY.
--- Checked sample records and row counts after loading.
+-- After each COPY, sample records and row counts can be checked.
